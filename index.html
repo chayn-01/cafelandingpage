@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Café Nova — Fresh Coffee Delivered</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header with fixed navbar -->
+  <header id="header">
+    <div class="header-inner">
+      <img id="header-img" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1f85f2b7f6d8a7c0b08b7c1b5b6d6d6a" alt="Café Nova logo">
+      <h1 class="brand">Café Nova</h1>
+    </div>
+
+    <nav id="nav-bar" aria-label="Main Navigation">
+      <a class="nav-link" href="#features">Features</a>
+      <a class="nav-link" href="#video-section">Watch</a>
+      <a class="nav-link" href="#pricing">Pricing</a>
+      <a class="nav-link" href="#subscribe">Subscribe</a>
+    </nav>
+  </header>
+
+  <!-- Main content -->
+  <main>
+    <section id="hero" class="panel">
+      <h2>Freshly roasted coffee at your doorstep</h2>
+      <p>Handpicked beans, roasted weekly and delivered chilled to keep aroma and flavor alive. Try our sampler pack and find your favorite roast.</p>
+      <a class="cta" href="#pricing">Order Now</a>
+    </section>
+
+    <section id="features" class="panel">
+      <h2>Features</h2>
+      <div class="features-grid">
+        <article>
+          <h3>Single-origin</h3>
+          <p>Beans sourced from trusted farms — transparent traceability from farm to cup.</p>
+        </article>
+        <article>
+          <h3>Roasted weekly</h3>
+          <p>Small-batch roasts delivered weekly so you always sip fresh coffee.</p>
+        </article>
+        <article>
+          <h3>Eco packaging</h3>
+          <p>Compostable bags and recyclable boxes — good for taste and the planet.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="video-section" class="panel">
+      <h2>Watch: How We Roast</h2>
+      <!-- iframe video with id="video" -->
+      <div class="video-wrapper">
+        <iframe id="video"
+          src="https://www.youtube.com/embed/3Wl1jWz6Yc8"
+          title="How we roast coffee"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <section id="pricing" class="panel">
+      <h2>Pricing</h2>
+      <div class="pricing-cards">
+        <div class="card">
+          <h3>Sampler</h3>
+          <p>3 x 100g bags — PHP 395</p>
+        </div>
+        <div class="card">
+          <h3>Monthly</h3>
+          <p>1kg / month subscription — PHP 995</p>
+        </div>
+        <div class="card">
+          <h3>Weekly</h3>
+          <p>250g every week — PHP 395 / week</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="subscribe" class="panel">
+      <h2>Get a taste — join our list</h2>
+      <!-- Form required by tests -->
+      <form id="form" action="https://www.freecodecamp.com/email-submit" method="POST">
+        <label for="email" class="sr-only">Email address</label>
+        <input id="email" name="email" type="email" placeholder="Enter your email address" required>
+        <input id="submit" type="submit" value="Subscribe">
+      </form>
+      <p class="note">We only send roast updates and special offers. No spam.</p>
+    </section>
+  </main>
+
+  <footer id="footer" class="panel">
+    <p>&copy; <span id="year"></span> Café Nova — Fresh Coffee Co.</p>
+  </footer>
+
+  <script>
+    // small script for year and smooth scroll
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Optional: smooth scroll for in-page nav links
+    document.querySelectorAll('.nav-link').forEach(a => {
+      a.addEventListener('click', (e) => {
+        // let browser handle if href is external
+        const href = a.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            target.setAttribute('tabindex', '-1');
+            target.focus();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
